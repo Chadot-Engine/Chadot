@@ -18,6 +18,7 @@ It provides a fully customizable rendering pipeline with support for systems suc
 - NVIDIA™ DLSS Upscaler (Super Resolution) Native Integration
 - MeshInstanceEx3D (aka RayCompute3D) Integration
 - GameRecorder3D Integration for Cinematic/Replay
+- Handicam3D Integration for Handheld Camera Simulation
 - Full G-Buffer Access in Post-Processing Shaders
 - Extended G-Buffer Render Channels (Albedo & Tangents)
 - Custom Lightmap Support with ReLight Integration
