@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="Handicam3D" inherits="Camera3D" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../class.xsd">
+	<brief_description>
+		A camera node that simulates natural handheld camera movement.
+	</brief_description>
+	<description>
+		[Handicam3D] is a [Camera3D] node that adds procedural handheld camera movement to a 3D scene.
+		It combines layered motion simulation, including Brownian movement, inertial response, breathing, micro tremors and occasional involuntary camera movements to reproduce the subtle imperfections of a handheld camera.
+		The individual effects can be adjusted independently, allowing the camera to simulate anything from relatively stable documentary footage to more noticeable handheld movement.
+		[b]Note:[/b] Procedural movement is disabled while the node is running in the editor.
+	</description>
+	<tutorials>
+		<link title="Watch Tutorial">https://www.youtube.com/@memardesign</link>
+	</tutorials>
+	<methods>
+		<method name="zoom_to_node3d">
+			<return type="void" />
+			<param index="0" name="node" type="Node3D" />
+			<param index="1" name="zoom_multiplier" type="float" />
+			<param index="2" name="duration" type="float" />
+			<description>
+				Smoothly adjusts the camera's orientation toward [param node] and applies an optical zoom.
+				[param zoom_multiplier] determines the zoom magnification relative to the camera's current field of view. A value of [code]1.0[/code] maintains the current field of view, while [code]1.2[/code] applies a 1.2x zoom.
+				[param duration] determines the approximate time in seconds for the transition to settle.
+				[b]Note:[/b] This method adjusts the camera's orientation and field of view without physically moving its position toward the target.
+			</description>
+		</method>
+	</methods>
+	<members>
+		<member name="enabled" type="bool" setter="set_enabled" getter="is_enabled" default="true">
+			If [code]true[/code], procedural handheld simulation is enabled.
+		</member>
+		<member name="random_seed" type="int" setter="set_random_seed" getter="get_random_seed" default="0">
+			The seed used by the procedural random number generator. Allows repeatable camera movement when using the same seed.
+		</member>
+		<member name="handheld_position_amount" type="float" setter="set_handheld_position_amount" getter="get_handheld_position_amount">
+			Controls the intensity of procedural positional movement.
+		</member>
+		<member name="handheld_rotation_amount" type="float" setter="set_handheld_rotation_amount" getter="get_handheld_rotation_amount">
+			Controls the intensity of procedural rotational movement.
+		</member>
+		<member name="handheld_movement_rate" type="float" setter="set_handheld_movement_rate" getter="get_handheld_movement_rate">
+			Controls how frequently the procedural handheld movement changes direction and intensity.
+		</member>
+		<member name="handheld_response" type="float" setter="set_handheld_response" getter="get_handheld_response">
+			Controls the inertial response of the handheld movement. Higher values produce a faster response, while lower values produce slower, smoother movement.
+		</member>
+		<member name="breathing_amount" type="float" setter="set_breathing_amount" getter="get_breathing_amount">
+			Controls the intensity of subtle breathing movement, including gentle positional sway and rotation.
+		</member>
+		<member name="breathing_rate" type="float" setter="set_breathing_rate" getter="get_breathing_rate">
+			Controls the frequency of the breathing movement.
+		</member>
+		<member name="tremor_amount" type="float" setter="set_tremor_amount" getter="get_tremor_amount">
+			Controls the intensity of small, irregular camera tremors.
+		</member>
+		<member name="hiccup_chance" type="float" setter="set_hiccup_chance" getter="get_hiccup_chance">
+			The probability, expressed as a percentage, of an involuntary camera movement occurring. Set to [code]0.0[/code] to disable hiccups.
+		</member>
+		<member name="hiccup_amount" type="float" setter="set_hiccup_amount" getter="get_hiccup_amount">
+			Controls the intensity of involuntary camera movements.
+		</member>
+		<member name="hiccup_duration" type="float" setter="set_hiccup_duration" getter="get_hiccup_duration">
+			Controls the duration of an involuntary camera movement, in seconds.
+		</member>
+		<member name="zoom_chance" type="float" setter="set_zoom_chance" getter="get_zoom_chance">
+			The probability, expressed as a percentage, of an accidental zoom ring movement occurring. Set to [code]0.0[/code] to disable zoom instability.
+		</member>
+		<member name="zoom_amount" type="float" setter="set_zoom_amount" getter="get_zoom_amount">
+			Controls the intensity of accidental field of view (FOV) variations.
+		</member>
+		<member name="zoom_duration" type="float" setter="set_zoom_duration" getter="get_zoom_duration">
+			Controls the duration of an accidental zoom ring movement, in seconds.
+		</member>
+		<member name="max_position_offset" type="Vector3" setter="set_max_position_offset" getter="get_max_position_offset">
+			The maximum permitted procedural positional offset on each axis.
+		</member>
+		<member name="max_rotation_offset" type="Vector3" setter="set_max_rotation_offset" getter="get_max_rotation_offset">
+			The maximum permitted procedural rotational offset on each axis, in degrees.
+		</member>
+		<member name="max_zoom_offset" type="float" setter="set_max_zoom_offset" getter="get_max_zoom_offset">
+			The maximum permitted field of view (FOV) variation caused by procedural zoom instability, in degrees.
+		</member>
+	</members>
+</class>
