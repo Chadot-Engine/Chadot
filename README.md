@@ -10,31 +10,38 @@ It provides a fully customizable rendering pipeline with support for systems suc
 > **Note:** The project is primarily focused on **Microsoft Windows**.   
 > While most features are expected to work on Linux, Linux support is not a primary development target.
 
-## Current Features
+# 𝕱𝖊𝖆𝖙𝖚𝖗𝖊𝖘
+
+### Core Features
 - C++ Scripting Powered by [Jenova Framework](https://github.com/Jenova-Framework)
+- Native Lottie Vector Animation Rendering Support
+- Voxel-Friendly Triangle-Based Lightmap Unwrapper/Packer
+
+### Rendering Features
 - Per-Light Hybrid Light Mapping and Shadow-Masking (PHLMS)
 - High-Performance Per-Strand Hair & Fur Rendering (Jenova Fibers)
 - Neural Renderer Integration Powered by NVIDIA™ DLSS 5 (DirectX 12)
-- NVIDIA™ DLSS Upscaler (Super Resolution) Native Integration
-- MeshInstanceEx3D (aka RayCompute3D) Integration
-- GameRecorder3D Integration for Cinematic/Replay
-- Handicam3D Integration for Handheld Camera Simulation
+- NVIDIA™ DLSS Upscaler (Super Resolution) Integration (DirectX 12)
 - Full G-Buffer Access in Post-Processing Shaders
 - Extended G-Buffer Render Channels (Albedo & Tangents)
 - Custom Lightmap Support with ReLight Integration
-- Native Lottie Vector Animation Support
 - Per-Viewport Global Material Override (Environment)
 - Six-Way Lighting Volumetric/Foliage Materials Integration
-- Voxel-Friendly Triangle-Based Lightmap Unwrapper/Packer
 - Custom Panorama Reflections for Reflection Probes
 - Ground-truth Geometry Masking (Real-Time Cryptomatte)
 - Support for Indirect Mesh Rendering using Compute Shaders
 
+### Other Features
+- **MeshInstanceEx3D** (aka RayCompute3D) Integration
+- **GameRecorder3D** Integration for Cinematic/Replay
+- **Handicam3D** Integration for Handheld Camera Simulation
+- **FreeCamera3D** Integration for Free-flying Camera
+
 ### Work in Progress
-- New API and SDK for engine internals
-- ReLight lightmapper integration
-  
-## License
+- New API and SDK for Engine Internals
+- ReLight Lightmapper Integration
+
+# 𝕷𝖎𝖈𝖊𝖓𝖘𝖊
 
 **Chadot uses a mixed licensing model.**
 
