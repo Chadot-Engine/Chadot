@@ -13,6 +13,7 @@
 #include "register_types.h"
 
 #include "core/config/engine.h"
+#include "core/input/input.h"
 #include "core/object/class_db.h"
 #include "scene/3d/node_3d.h"
 #include "scene/3d/camera_3d.h"
@@ -427,8 +428,6 @@ private:
 	Handicam3D() {
 		rng.instantiate();
 		rng->randomize();
-
-		set_process(true);
 	}
 	~Handicam3D()
 	{
@@ -445,6 +444,7 @@ private:
 
 		switch (p_what) {
 			case NOTIFICATION_READY: {
+				set_process(true);
 				reset_simulation();
 			} break;
 
@@ -544,7 +544,209 @@ public:
 	}
 };
 
-// Handicam3D Implementation
+// FreeCamera3D Implementation
+class FreeCamera3D : public Camera3D {
+	GDCLASS(FreeCamera3D, Camera3D);
+
+private:
+	// Properties
+	float move_speed = 10.0f;
+	float mouse_sensitivity = 0.1f;
+	float fov_zoom_multiplier = 1.01f;
+	float slow_multiplier = 0.2f;
+	float fast_multiplier = 4.0f;
+
+	// Runtime Variables
+	float pitch = 0.0f;
+	float yaw = 0.0f;
+	bool mouse_captured = false;
+	Input::MouseMode previous_mouse_mode = Input::MouseMode::MOUSE_MODE_VISIBLE;
+
+protected:
+	static void _bind_methods() {
+		// Property Bindings
+		ClassDB::bind_method(D_METHOD("set_move_speed", "speed"), &FreeCamera3D::set_move_speed);
+		ClassDB::bind_method(D_METHOD("get_move_speed"), &FreeCamera3D::get_move_speed);
+		ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "move_speed", PROPERTY_HINT_RANGE, "0.1,100,0.1"), "set_move_speed", "get_move_speed");
+
+		ClassDB::bind_method(D_METHOD("set_mouse_sensitivity", "sensitivity"), &FreeCamera3D::set_mouse_sensitivity);
+		ClassDB::bind_method(D_METHOD("get_mouse_sensitivity"), &FreeCamera3D::get_mouse_sensitivity);
+		ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "mouse_sensitivity", PROPERTY_HINT_RANGE, "0.001,2,0.001"), "set_mouse_sensitivity", "get_mouse_sensitivity");
+
+		ClassDB::bind_method(D_METHOD("set_fov_zoom_multiplier", "multiplier"), &FreeCamera3D::set_fov_zoom_multiplier);
+		ClassDB::bind_method(D_METHOD("get_fov_zoom_multiplier"), &FreeCamera3D::get_fov_zoom_multiplier);
+		ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "fov_zoom_multiplier", PROPERTY_HINT_RANGE, "1.001,1.1,0.001"), "set_fov_zoom_multiplier", "get_fov_zoom_multiplier");
+
+		ClassDB::bind_method(D_METHOD("set_slow_multiplier", "multiplier"), &FreeCamera3D::set_slow_multiplier);
+		ClassDB::bind_method(D_METHOD("get_slow_multiplier"), &FreeCamera3D::get_slow_multiplier);
+		ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "slow_multiplier", PROPERTY_HINT_RANGE, "0.01,1,0.01"), "set_slow_multiplier", "get_slow_multiplier");
+
+		ClassDB::bind_method(D_METHOD("set_fast_multiplier", "multiplier"), &FreeCamera3D::set_fast_multiplier);
+		ClassDB::bind_method(D_METHOD("get_fast_multiplier"), &FreeCamera3D::get_fast_multiplier);
+		ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "fast_multiplier", PROPERTY_HINT_RANGE, "1,20,0.1"), "set_fast_multiplier", "get_fast_multiplier");
+	}
+
+private:
+	// Internal Methods
+	void capture_mouse() {
+		if (mouse_captured) {
+			return;
+		}
+
+		Input *input = Input::get_singleton();
+
+		previous_mouse_mode = input->get_mouse_mode();
+		mouse_captured = true;
+
+		input->set_mouse_mode(Input::MouseMode::MOUSE_MODE_CAPTURED);
+	}
+	void release_mouse() {
+		if (!mouse_captured) {
+			return;
+		}
+
+		mouse_captured = false;
+		Input::get_singleton()->set_mouse_mode(previous_mouse_mode);
+	}
+	void camera_process(double p_delta) {
+		Input *input = Input::get_singleton();
+
+		const float delta = (float)p_delta;
+
+		if (delta <= 0.0f) {
+			return;
+		}
+
+		// Movement Speed Modifiers
+		float speed = move_speed;
+
+		if (input->is_physical_key_pressed(Key::SHIFT)) {
+			speed *= fast_multiplier;
+		}
+
+		if (input->is_physical_key_pressed(Key::CTRL)) {
+			speed *= slow_multiplier;
+		}
+
+		// Camera Relative Movement
+		const Basis basis = get_global_transform().basis.orthonormalized();
+
+		Vector3 direction;
+
+		if (input->is_physical_key_pressed(Key::W)) {
+			direction -= basis.get_column(2);
+		}
+
+		if (input->is_physical_key_pressed(Key::S)) {
+			direction += basis.get_column(2);
+		}
+
+		if (input->is_physical_key_pressed(Key::A)) {
+			direction -= basis.get_column(0);
+		}
+
+		if (input->is_physical_key_pressed(Key::D)) {
+			direction += basis.get_column(0);
+		}
+
+		if (input->is_physical_key_pressed(Key::E)) {
+			direction += Vector3(0.0f, 1.0f, 0.0f);
+		}
+
+		if (input->is_physical_key_pressed(Key::Q)) {
+			direction -= Vector3(0.0f, 1.0f, 0.0f);
+		}
+
+		if (!direction.is_zero_approx()) {
+			direction.normalize();
+			set_global_position(get_global_position() + direction * speed * delta);
+		}
+
+		// Framerate Independent Zoom
+		const float zoom_factor = Math::pow(fov_zoom_multiplier, delta * 60.0f);
+
+		const bool zoom_in = input->is_physical_key_pressed(Key::Z);
+		const bool zoom_out = input->is_physical_key_pressed(Key::X);
+
+		if (zoom_in != zoom_out) {
+			const float new_fov = zoom_in ? get_fov() / zoom_factor : get_fov() * zoom_factor;
+			set_fov(CLAMP(new_fov, 1.0f, 179.0f));
+		}
+	}
+
+	// Handle Routines
+	void _notification(int p_what) {
+		if (Engine::get_singleton()->is_editor_hint()) {
+			return;
+		}
+
+		switch (p_what) {
+			case NOTIFICATION_READY: {
+				const Vector3 global_rotation = get_global_rotation();
+
+				pitch = global_rotation.x;
+				yaw = global_rotation.y;
+
+				set_process(true);
+				set_process_input(true);
+			} break;
+
+			case NOTIFICATION_PROCESS: {
+				camera_process(get_process_delta_time());
+			} break;
+
+			case NOTIFICATION_EXIT_TREE: {
+				release_mouse();
+			} break;
+		}
+	}
+	void input(const Ref<InputEvent> &p_event) override {
+		Input *input = Input::get_singleton();
+
+		Ref<InputEventMouseButton> mouse_button = p_event;
+
+		if (mouse_button.is_valid() && mouse_button->get_button_index() == MouseButton::RIGHT) {
+			if (mouse_button->is_pressed()) {
+				capture_mouse();
+			} else {
+				release_mouse();
+			}
+			return;
+		}
+
+		if (!mouse_captured || input->get_mouse_mode() != Input::MouseMode::MOUSE_MODE_CAPTURED) {
+			return;
+		}
+
+		Ref<InputEventMouseMotion> mouse_motion = p_event;
+
+		if (mouse_motion.is_valid()) {
+			const Vector2 relative = mouse_motion->get_relative_screen_position();
+
+			yaw -= Math::deg_to_rad(relative.x * mouse_sensitivity);
+			pitch -= Math::deg_to_rad(relative.y * mouse_sensitivity);
+
+			pitch = CLAMP(pitch, Math::deg_to_rad(-89.0f), Math::deg_to_rad(89.0f));
+
+			set_global_rotation(Vector3(pitch, yaw, 0.0f));
+		}
+	}
+
+public:
+	// Setters/Getters
+	void set_move_speed(float p_v) { move_speed = MAX(p_v, 0.0f); }
+	float get_move_speed() const { return move_speed; }
+	void set_mouse_sensitivity(float p_v) { mouse_sensitivity = MAX(p_v, 0.0f); }
+	float get_mouse_sensitivity() const { return mouse_sensitivity; }
+	void set_fov_zoom_multiplier(float p_v) { fov_zoom_multiplier = MAX(p_v, 1.001f); }
+	float get_fov_zoom_multiplier() const { return fov_zoom_multiplier; }
+	void set_slow_multiplier(float p_v) { slow_multiplier = MAX(p_v, 0.0f); }
+	float get_slow_multiplier() const { return slow_multiplier; }
+	void set_fast_multiplier(float p_v) { fast_multiplier = MAX(p_v, 0.0f); }
+	float get_fast_multiplier() const { return fast_multiplier; }
+};
+
+// SequenceCamera3D Implementation
 class SequenceCamera3D : public Camera3D {
 	GDCLASS(SequenceCamera3D, Camera3D);
 
@@ -565,6 +767,7 @@ void initialize_hm_cams_module(ModuleInitializationLevel p_level) {
 	// Register Class
 	if (p_level == MODULE_INITIALIZATION_LEVEL_SCENE) {
 		ClassDB::register_class<Handicam3D>();
+		ClassDB::register_class<FreeCamera3D>();
 		// ClassDB::register_class<SequenceCamera3D>(); /* Not Implemented Yet */
 	}
 }

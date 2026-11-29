@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="FreeCamera3D" inherits="Camera3D" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../class.xsd">
+	<brief_description>
+		A free-flying camera with keyboard and mouse navigation.
+	</brief_description>
+	<description>
+		[FreeCamera3D] is a [Camera3D] node that provides a first-person style free camera for navigating 3D scenes.
+		Hold the right mouse button to capture the cursor and look around with raw, resolution-independent mouse motion.
+		While captured, use [code]WASD[/code] to move relative to the camera's orientation, [code]E[/code] and [code]Q[/code] to move up and down, and [code]Z[/code] and [code]X[/code] to zoom the field of view in and out.
+		Holding [code]Shift[/code] multiplies the movement speed by [member fast_multiplier], while holding [code]Ctrl[/code] multiplies it by [member slow_multiplier].
+		[b]Note:[/b] The camera does not process input or movement while running in the editor.
+	</description>
+	<tutorials>
+		<link title="Watch Tutorial">https://www.youtube.com/@memardesign</link>
+	</tutorials>
+	<members>
+		<member name="fast_multiplier" type="float" setter="set_fast_multiplier" getter="get_fast_multiplier" default="4.0">
+			The factor applied to [member move_speed] while [code]Shift[/code] is held.
+		</member>
+		<member name="fov_zoom_multiplier" type="float" setter="set_fov_zoom_multiplier" getter="get_fov_zoom_multiplier" default="1.01">
+			The per-frame multiplier applied to the field of view while [code]Z[/code] or [code]X[/code] is held. Values closer to [code]1.0[/code] produce slower zooming.
+		</member>
+		<member name="mouse_sensitivity" type="float" setter="set_mouse_sensitivity" getter="get_mouse_sensitivity" default="0.1">
+			The rotation applied per unit of raw mouse motion. Higher values make the camera turn faster.
+		</member>
+		<member name="move_speed" type="float" setter="set_move_speed" getter="get_move_speed" default="10.0">
+			The base movement speed in units per second. Modified by [member slow_multiplier] and [member fast_multiplier] while [code]Ctrl[/code] or [code]Shift[/code] is held.
+		</member>
+		<member name="slow_multiplier" type="float" setter="set_slow_multiplier" getter="get_slow_multiplier" default="0.2">
+			The factor applied to [member move_speed] while [code]Ctrl[/code] is held.
+		</member>
+	</members>
+</class>
