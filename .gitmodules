@@ -10,3 +10,7 @@
 	path = modules/jenova_core
 	url = https://github.com/Chadot-Engine/Chadot-Module-Jenova
 	branch = master
+[submodule "modules/nodle"]
+	path = modules/nodle
+	url = https://github.com/Chadot-Engine/Chadot-Module-Nodle
+	branch = master
