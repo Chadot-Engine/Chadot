@@ -3824,6 +3824,19 @@
 		<member name="xr/visionos/upper_limb_visibility" type="int" setter="" getter="" default="0">
 			Initial visibility of the user's upper limbs for the visionOS XR module's immersive scene. Change it at runtime with [member VisionOSXRInterface.upper_limb_visibility]. See [url=https://developer.apple.com/documentation/swiftui/scene/upperlimbvisibility(_:)]upperLimbVisibility(_:)[/url].
 		</member>
+		<member name="jenova/core/enabled" type="bool" setter="" getter="" default="false">
+			Enables Real-Time C/C++ Scripting using [url=https://jenova-framework.github.io]Jenova Framework[/url] within the engine.
+			[b]Note:[/b] This setting must be disabled when using the extension version, as it conflicts with the extension.
+			[b]Note:[/b] This setting is ignored on Linux, iOS, Android and Web. Supported only on Windows x64.
+		</member>
+		<member name="jenova/core/validate_core_loader" type="bool" setter="" getter="" default="false">
+			Validate the Jenova Core Loader (JCL) before attempting to loading the module.
+			[b]Note:[/b] This setting is ignored on Linux, iOS, Android and Web. Supported only on Windows x64.
+		</member>
+		<member name="jenova/core/validate_memory_safety" type="bool" setter="" getter="" default="false">
+			Verify memory safety before mapping and executing Jenova Core module code.
+			[b]Note:[/b] This setting is ignored on Linux, iOS, Android and Web. Supported only on Windows x64.
+		</member>	
 	</members>
 	<signals>
 		<signal name="settings_changed">

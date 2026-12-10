@@ -1905,6 +1905,12 @@ ProjectSettings::ProjectSettings() {
 	GLOBAL_DEF("navigation/3d/warnings/navmesh_cell_size_mismatch", true);
 #endif // NAVIGATION_3D_DISABLED
 
+#ifdef JENOVA_CORE_DEFAULT_SETTINGS
+	GLOBAL_DEF_RST("jenova/core/enabled", false);
+	GLOBAL_DEF_RST("jenova/core/validate_core_loader", true);
+	GLOBAL_DEF_RST("jenova/core/validate_memory_safety", true);
+#endif // JENOVA_CORE_DEFAULT_SETTINGS
+
 	ProjectSettings::get_singleton()->add_hidden_prefix("input/");
 }
 
