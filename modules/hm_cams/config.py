@@ -7,7 +7,7 @@ def configure(env):
 
 
 def get_doc_classes():
-    return ["Handicam3D", "SequenceCamera3D"]
+    return ["Handicam3D", "FreeCamera3D", "SequenceCamera3D"]
 
 
 def get_doc_path():
