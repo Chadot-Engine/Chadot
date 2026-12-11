@@ -14,3 +14,7 @@
 	path = modules/nodle
 	url = https://github.com/Chadot-Engine/Chadot-Module-Nodle
 	branch = master
+[submodule "modules/relight_tools"]
+	path = modules/relight_tools
+	url = https://github.com/Chadot-Engine/Chadot-Module-ReLight
+	branch = master

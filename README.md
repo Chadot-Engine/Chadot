@@ -30,6 +30,9 @@ It provides a fully customizable rendering pipeline with support for systems suc
 - Custom Panorama Reflections for Reflection Probes
 - Ground-truth Geometry Masking (Real-Time Cryptomatte)
 - Support for Indirect Mesh Rendering using Compute Shaders
+- **LightFabricate3D** Allowing Custom Lightmaps Per-Node/Nodes
+- **LightProbeCluster3D** Allowing Custom Light Probes Per-Area
+- **LightProbeTransfer** Allowing to Import Probes from External Bakers
 
 ### Other Features
 - **NodleContainer** CSS3 Inspired Responsive UI Layout Engine [[*](https://www.youtube.com/watch?v=7hsMuX_nm9U)]
