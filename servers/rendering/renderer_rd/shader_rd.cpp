@@ -629,6 +629,9 @@ void ShaderRD::_load_variant_from_cache(uint32_t p_variant, CompileData p_data) 
 	}
 
 	p_data.version->variants.write[variant] = RD::get_singleton()->shader_create_from_bytecode_with_samplers(p_data.version->variant_data[variant], p_data.version->variants[variant], immutable_samplers);
+
+	// Free the Cache Loaded Bytecode Immediately
+	p_data.version->variant_data.write[variant] = Vector<uint8_t>();
 }
 
 bool ShaderRD::_load_from_cache(Version *p_version, int p_group) {
@@ -767,9 +770,6 @@ void ShaderRD::_compile_version_end(Version *p_version, int p_group) {
 	if (!all_valid) {
 		// Clear versions if they exist.
 		for (int i = 0; i < variant_defines.size(); i++) {
-			if (!variants_enabled[i] || !group_enabled[variant_defines[i].group]) {
-				continue; // Disabled.
-			}
 			if (!p_version->variants[i].is_null()) {
 				RD::get_singleton()->free_rid(p_version->variants[i]);
 			}
@@ -786,6 +786,14 @@ void ShaderRD::_compile_version_end(Version *p_version, int p_group) {
 #endif
 
 	p_version->valid = true;
+
+	// Release the Compiled Bytecode Now that Driver has Its Own Copy
+	for (uint32_t i = 0; i < group_to_variant_map[p_group].size(); i++) {
+		int variant_id = group_to_variant_map[p_group][i];
+		if (!p_version->variant_data[variant_id].is_empty()) {
+			p_version->variant_data.write[variant_id] = Vector<uint8_t>();
+		}
+	}
 }
 
 void ShaderRD::_compile_ensure_finished(Version *p_version) {
