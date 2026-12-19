@@ -48,6 +48,7 @@
 #include "scene/main/timer.h"
 #include "scene/main/window.h"
 #include "scene/theme/theme_db.h"
+#include "scene/resources/gradient.h"
 #include "servers/display/display_server.h"
 #include "servers/rendering/rendering_server.h"
 
@@ -2445,6 +2446,43 @@ int Tree::draw_item(const Point2i &p_pos, const Point2 &p_draw_ofs, const Size2 
 			if (i != 0) {
 				cell_rect.position.x -= theme_cache.h_separation;
 				cell_rect.size.x += theme_cache.h_separation;
+			}
+
+			// Draw Sections
+			if (p_item->has_meta("_section_gradient")) {
+				Ref<Gradient> grad = p_item->get_meta("_section_gradient");
+				if (grad.is_valid() && grad->get_point_count() >= 2) {
+					float grad_alpha = p_item->get_meta("_section_gradient_alpha", 1.0f);
+					Rect2 r = cell_rect;
+					if (i == 0) {
+						r.position.x = p_draw_ofs.x;
+						r.size.x = item_width + ofs;
+					}
+					r = convert_rtl_rect(r);
+					const int steps = 32;
+					const float seg_w = r.size.x / float(steps);
+					for (int s = 0; s < steps; s++) {
+						float t = float(s) / float(steps - 1);
+						Color c = grad->get_color_at_offset(t);
+						c.a *= grad_alpha;
+						Rect2 seg(r.position.x + seg_w * s, r.position.y, seg_w, r.size.y);
+						RenderingServer::get_singleton()->canvas_item_add_rect(ci, seg, c);
+					}
+				}
+			} else if (p_item->has_meta("_section_bg_color")) {
+				Variant sbg_v = p_item->get_meta("_section_bg_color");
+				if (sbg_v.get_type() == Variant::COLOR) {
+					Color section_bg = sbg_v;
+					if (section_bg.a > 0.0f) {
+						Rect2 r = cell_rect;
+						if (i == 0) {
+							r.position.x = p_draw_ofs.x;
+							r.size.x = item_width + ofs;
+						}
+						r = convert_rtl_rect(r);
+						RenderingServer::get_singleton()->canvas_item_add_rect(ci, r, section_bg);
+					}
+				}
 			}
 
 			if (should_draw_row_rect) {

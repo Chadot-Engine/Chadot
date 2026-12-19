@@ -1,6 +1,6 @@
 # Chadot Engine : Godot for Chads
 
-<img width="1840" height="1000" alt="Chadot Screenshot" src="https://github.com/user-attachments/assets/3258d011-fc4b-436f-8343-d71655c75fc8" />
+<img width="2560" height="1386" alt="Chadot Screenshot" src="https://github.com/user-attachments/assets/aa405b1f-2e6a-4089-86a1-c4dc177c0523"/>
 
 ## What's Chadot?
 
@@ -40,6 +40,7 @@ It provides a fully customizable rendering pipeline with support for systems suc
 - **GameRecorder3D** Integration for Cinematic/Replay
 - **Handicam3D** Integration for Handheld Camera Simulation
 - **FreeCamera3D** Integration for Free-flying Camera
+- **Section** for Visual Grouping Scene Tree Nodes
 
 ### Work in Progress
 - New API and SDK for Engine Internals

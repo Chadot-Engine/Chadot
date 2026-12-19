@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="Section" inherits="Node" api_type="core" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../class.xsd">
+	<brief_description>
+		A node that visually groups its children in the editor's Scene Tree.
+	</brief_description>
+	<description>
+		[Section] is a regular [Node] with no runtime behavior. It only changes how the node and its descendants are rendered in the editor's Scene Tree, allowing to visually organize and colorize parts of a scene.
+		The section's [member color] is applied to the node itself and inherited by all descendants. Nested sections override their ancestors, so the nearest [Section] ancestor determines the color of any given node.
+		[b]Note:[/b] These visual effects only apply in the editor. At runtime, [Section] behaves exactly like a plain [Node].
+	</description>
+	<tutorials>
+		<link title="Watch Tutorials">https://www.youtube.com/@memardesign</link>
+	</tutorials>
+	<members>
+		<member name="bold_title" type="bool" setter="set_bold_title" getter="is_bold_title" default="false">
+			If [code]true[/code], the section's name is displayed in bold font in the Scene Tree.
+		</member>
+		<member name="color" type="Color" setter="set_color" getter="get_color" default="Color(1, 1, 1, 1)">
+			The color used to tint the section's icon and paint its background in the Scene Tree.
+		</member>
+		<member name="description" type="String" setter="set_description" getter="get_description" default="&quot;&quot;">
+			An optional description shown as a tooltip when hovering over a note button that appears next to the section in the Scene Tree.
+		</member>
+		<member name="gradient" type="Gradient" setter="set_gradient" getter="get_gradient">
+			If set, the section's background is drawn as a horizontal gradient sampled from this [Gradient] instead of a solid [member color]. The gradient's alpha is still scaled by the section's opacity rules.
+		</member>
+		<member name="icon" type="Texture2D" setter="set_icon" getter="get_icon">
+			If set, overrides the default editor icon used for the section in the Scene Tree. The icon is tinted with [member color] at full opacity.
+		</member>
+	</members>
+</class>

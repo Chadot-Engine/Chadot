@@ -57,6 +57,7 @@
 #include "scene/gui/label.h"
 #include "scene/gui/texture_rect.h"
 #include "scene/main/canvas_layer.h"
+#include "scene/main/section.h"
 #include "scene/main/scene_tree.h"
 #include "scene/main/window.h"
 #include "scene/resources/packed_scene.h"
@@ -500,6 +501,11 @@ void SceneTreeEditor::_update_node(Node *p_node, TreeItem *p_item, bool p_part_o
 	p_item->clear_buttons();
 	p_item->remove_meta(SNAME("custom_color"));
 	p_item->clear_custom_color(0);
+	p_item->clear_custom_bg_color(0);
+	p_item->remove_meta("_section_bg_color");
+	p_item->remove_meta("_section_gradient");
+	p_item->set_icon_modulate(0, Color(1, 1, 1, 1));
+	p_item->set_custom_font(0, Ref<Font>());
 	p_item->set_selectable(0, true);
 
 	p_item->set_text(0, p_node->get_name());
@@ -516,6 +522,11 @@ void SceneTreeEditor::_update_node(Node *p_node, TreeItem *p_item, bool p_part_o
 	}
 
 	Ref<Texture2D> icon = EditorNode::get_singleton()->get_object_icon(p_node);
+	if (Section *s = Object::cast_to<Section>(p_node)) {
+		if (s->get_icon().is_valid()) {
+			icon = s->get_icon();
+		}
+	}
 	p_item->set_icon(0, icon);
 	p_item->set_metadata(0, _get_node_path(p_node));
 
@@ -749,6 +760,53 @@ void SceneTreeEditor::_update_node(Node *p_node, TreeItem *p_item, bool p_part_o
 			p_item->select(0);
 		} else {
 			p_item->set_as_cursor(0);
+		}
+	}
+
+	// Section Colorization & Style
+	if (Section *s = Object::cast_to<Section>(p_node)) {
+		if (s->get_gradient().is_valid()) {
+			p_item->set_meta("_section_gradient", s->get_gradient());
+			p_item->set_meta("_section_gradient_alpha", 0.5f);
+		} else {
+			Color bg = s->get_color();
+			bg.a *= 0.5f;
+			p_item->set_meta("_section_bg_color", bg);
+		}
+
+		Color icon_tint = s->get_color();
+		icon_tint.a = 1.0f;
+		p_item->set_icon_modulate(0, icon_tint);
+
+		if (s->is_bold_title()) {
+			Ref<Font> base_font = get_theme_font(SNAME("font"), SNAME("Tree"));
+			if (base_font.is_valid()) {
+				Ref<FontVariation> bold_font;
+				bold_font.instantiate();
+				bold_font->set_base_font(base_font);
+				bold_font->set_variation_embolden(0.8f);
+				p_item->set_custom_font(0, bold_font);
+			}
+		}
+
+		if (!s->get_description().is_empty()) {
+			p_item->add_button(0, get_editor_theme_icon(SNAME("Description")), -1, false, s->get_description());
+		}
+	} else {
+		Node *parent = p_node->get_parent();
+		while (parent) {
+			if (Section *s = Object::cast_to<Section>(parent)) {
+				if (s->get_gradient().is_valid()) {
+					p_item->set_meta("_section_gradient", s->get_gradient());
+					p_item->set_meta("_section_gradient_alpha", 0.25f);
+				} else {
+					Color bg = s->get_color();
+					bg.a *= 0.15f;
+					p_item->set_meta("_section_bg_color", bg);
+				}
+				break;
+			}
+			parent = parent->get_parent();
 		}
 	}
 }
