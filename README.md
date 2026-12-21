@@ -4,8 +4,9 @@
 
 ## What's Chadot?
 
-Chadot is a fork of the Godot Engine focused on adding critical missing features and giving developers more control over how the engine behaves.
-It provides a fully customizable rendering pipeline with support for systems such as PHLMS, ReLight, JenovaFX etc. allowing developers to build and tailor their rendering workflow to their needs.
+**Chadot** is a fork of the **Godot Engine** focused on adding critical missing features and giving developers more control over how the engine behaves.
+
+It provides a fully customizable rendering pipeline with support for systems such as PHLMS, ReLight, JenovaFX etc. unleashing great artistic control over rendering.
 
 > **Note:** The project is primarily focused on **Microsoft Windows**.   
 > While most features are expected to work on Linux, Linux support is not a primary development target.

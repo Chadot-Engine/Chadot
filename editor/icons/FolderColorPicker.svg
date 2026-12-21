@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="16"
+   height="16"
+   version="1.1"
+   id="svg1"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs1">
+    <linearGradient
+       xlink:href="#linearGradient1"
+       id="linearGradient2"
+       x1="20.885113"
+       y1="12.854209"
+       x2="21.311316"
+       y2="30.37221"
+       gradientUnits="userSpaceOnUse" />
+    <linearGradient
+       id="linearGradient1">
+      <stop
+         style="stop-color:#deaa87;stop-opacity:1;"
+         offset="0"
+         id="stop1" />
+      <stop
+         style="stop-color:#a4704d;stop-opacity:1;"
+         offset="1"
+         id="stop2" />
+    </linearGradient>
+  </defs>
+  <path
+     fill="#e0e0e0"
+     d="m 1.9163034,1.5536181 a 1,1 0 0 0 -1,1 v 9.9999999 a 1,1 0 0 0 1,1 H 13.916303 a 1,1 0 0 0 1,-1 V 5.5536181 a 1,1 0 0 0 -1,-1 H 9.9163034 a 1,1 0 0 1 -1,-1 v -1 a 1,1 0 0 0 -1,-1 z"
+     id="path1" />
+  <g
+     id="g2"
+     transform="matrix(0.58660271,0,0,0.58660271,-2.0416973,-2.2452344)">
+    <path
+       fill="#ffc107"
+       d="m 29.951951,21.389676 c 0,-4.019177 -2.315233,-8.61319 -8.854808,-8.61319 -4.748705,0 -9.83904,3.567254 -9.83904,9.024455 v 0.08179 c 0.03692,2.049313 1.363716,4.255187 4.186955,4.255187 0.540719,0 1.009,-0.201426 1.421667,-0.378083 0.108892,-0.04767 0.215914,-0.093 0.324338,-0.134596 1.016478,-0.403787 1.388486,0.04159 2.133436,1.088449 0.844027,1.185658 1.999307,2.810153 5.056218,2.789122 1.81751,0 5.571234,-1.982949 5.571234,-8.11313 z M 13.501365,21.65139 c 0,-1.047323 0.822529,-1.869852 1.868917,-1.869852 1.047323,0 1.869853,0.822529 1.869853,1.869852 0,1.045921 -0.82253,1.86845 -1.869853,1.86845 -1.046388,0 -1.868917,-0.822062 -1.868917,-1.86845 z"
+       id="path1-6"
+       style="fill:url(#linearGradient2);stroke-width:0.467346" />
+    <circle
+       cx="25.998177"
+       cy="-24.110125"
+       r="1.6357117"
+       fill="#9c27b0"
+       id="circle1"
+       transform="rotate(90)"
+       style="stroke-width:0.467346" />
+    <circle
+       cx="21.792061"
+       cy="-26.914202"
+       r="1.6357117"
+       fill="#2196f3"
+       id="circle2"
+       transform="rotate(90)"
+       style="stroke-width:0.467346" />
+    <circle
+       cx="17.118599"
+       cy="-24.577471"
+       r="1.6357117"
+       fill="#4caf50"
+       id="circle3"
+       transform="rotate(90)"
+       style="stroke-width:0.467346" />
+    <circle
+       cx="16.651253"
+       cy="-19.436661"
+       r="1.6357117"
+       fill="#ff3d00"
+       id="circle4"
+       transform="rotate(90)"
+       style="stroke-width:0.467346" />
+  </g>
+</svg>
