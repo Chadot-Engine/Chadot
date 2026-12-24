@@ -47,6 +47,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
+          token: ${{ secrets.SUBMODULE_PAT }}
           submodules: recursive
 
       - name: Restore Godot build cache
@@ -146,6 +147,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
+          token: ${{ secrets.SUBMODULE_PAT }}
           submodules: recursive
 
       - name: Install system dependencies
@@ -181,6 +183,7 @@ jobs:
             ${{ env.SCONS_FLAGS }}
             ${{ matrix.scons-flags }}
             arch=x86_64
+            disable_exceptions=no
             accesskit=${{ steps.accesskit-sdk.outputs.ACCESSKIT_ENABLED }}
           platform: linuxbsd
           target: ${{ matrix.target }}
@@ -203,7 +206,7 @@ jobs:
           name: ${{ matrix.artifact-name }}
 
   macos-build:
-    name: 🍎 macOS x86_64 (${{ matrix.name }})
+    name: 🍎 macOS arm64 (${{ matrix.name }})
     runs-on: macos-26
     timeout-minutes: 120
     strategy:
@@ -214,18 +217,19 @@ jobs:
             target: editor
             cache-name: macos-editor
             scons-flags: debug_symbols=no
-            bin: ./bin/godot.macos.editor.x86_64
+            bin: ./bin/godot.macos.editor.arm64
             artifact-name: godot-macos-editor
           - name: Template
             target: template_release
             cache-name: macos-template
             scons-flags: production=yes
-            bin: ./bin/godot.macos.template_release.x86_64
+            bin: ./bin/godot.macos.template_release.arm64
             artifact-name: godot-macos-template
     steps:
       - name: Checkout
         uses: actions/checkout@v4
         with:
+          token: ${{ secrets.SUBMODULE_PAT }}
           submodules: recursive
 
       - name: Restore Godot build cache
@@ -261,26 +265,13 @@ jobs:
           fi
         continue-on-error: true
 
-      - name: Setup Vulkan SDK (MoltenVK)
-        id: vulkan-sdk
-        run: |
-          if sh misc/scripts/install_vulkan_sdk_macos.sh; then
-            echo "VULKAN_ENABLED=yes" >> "$GITHUB_OUTPUT"
-          else
-            echo "::warning::Vulkan SDK install failed, building without Vulkan."
-            echo "VULKAN_ENABLED=no" >> "$GITHUB_OUTPUT"
-          fi
-        continue-on-error: true
-
       - name: Compilation
         uses: ./.github/actions/godot-build
         with:
           scons-flags: >-
             ${{ env.SCONS_FLAGS }}
             ${{ matrix.scons-flags }}
-            arch=x86_64
-            metal=no
-            vulkan=${{ steps.vulkan-sdk.outputs.VULKAN_ENABLED }}
+            arch=arm64
             angle=${{ steps.angle-sdk.outputs.ANGLE_ENABLED }}
             accesskit=${{ steps.accesskit-sdk.outputs.ACCESSKIT_ENABLED }}
           platform: macos

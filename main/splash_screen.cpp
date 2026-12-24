@@ -42,9 +42,11 @@
 
 #include <png.h>
 
+#ifdef WINDOWS_ENABLED
 #define PICOFB_IMPLEMENTATION
 #define PICOFB_X11_NO_SHM
 #include <thirdparty/picofb/picofb.h>
+#endif
 
 static std::atomic<bool> splash_stop_requested{ false };
 static std::atomic<bool> splash_running{ false };
@@ -53,6 +55,7 @@ static std::mutex splash_mutex;
 
 // Splash Loader
 static bool _load_splash_image(std::vector<uint32_t> &r_pixels, uint16_t &r_width, uint16_t &r_height) {
+#ifdef WINDOWS_ENABLED
 	png_image image = {};
 	image.version = PNG_IMAGE_VERSION;
 
@@ -87,6 +90,9 @@ static bool _load_splash_image(std::vector<uint32_t> &r_pixels, uint16_t &r_widt
 	}
 
 	return true;
+#else
+	return false;
+#endif
 }
 static void _splash_window_thread(std::vector<uint32_t> pixels, uint16_t width, uint16_t height) {
 #ifdef WINDOWS_ENABLED
